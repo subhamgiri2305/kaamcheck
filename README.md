@@ -10,7 +10,7 @@ Daily checklists that staff actually finish. The owner tells Claude how a job is
 1. In Claude, open **Settings → Connectors → Add custom connector**.
 2. Name: `PakkaList`. Link: `https://ebtlkpawbtqqlcnsgjiq.supabase.co/functions/v1/api/mcp/demo`
 3. Turn it on in a new chat and type:
-   > Make a checklist for receiving vegetables from the supplier. Check the weight, throw out anything rotten, keep the bill, and put it in the fridge within 15 minutes. Due by 8 am.
+   > Make a checklist for closing the juice counter. Clean the juicer, throw out cut fruit, wipe the counter, count the bottles left, and lock the fridge. Due by 11 pm.
 4. Open the link Claude gives you, change a step, and press **Publish to staff**.
 
 ## Who does what

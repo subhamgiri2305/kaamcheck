@@ -40,6 +40,6 @@ input,textarea,select{width:100%;border:1.5px solid #b9c5bf;border-radius:8px;pa
 .box{flex:none;width:30px;height:30px;border:2.5px solid #93a39b;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff}.is-done .box{background:var(--ok);border-color:var(--ok)}.is-problem .box{background:#b97800;border-color:#b97800}
 .tick b{font-weight:650;display:block}.tick small{display:block;color:var(--soft);font-size:.92rem}.tick .more{padding:0 16px 12px 60px}.txt{background:none;border:0;padding:8px 0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:40px}
 .fin{background:var(--green);color:#fff;border-radius:12px;padding:20px;margin-top:16px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#16251f;color:#fff;padding:12px 18px;border-radius:9px;transition:transform .2s;max-width:90vw;z-index:9}#toast.on{transform:translate(-50%,0)}#toast.err{background:#9d2c17}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,200px);background:#16251f;color:#fff;padding:12px 18px;border-radius:9px;transition:transform .2s;max-width:90vw;z-index:9}#toast.on{transform:translate(-50%,0)}#toast.err{background:#9d2c17}
 @media(max-width:760px){.hero .in,.three,.diff{grid-template-columns:1fr}.slip{justify-self:start}.fields{grid-template-columns:1fr}.step{grid-template-columns:22px 1fr}.step .moves{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
