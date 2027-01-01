@@ -87,9 +87,11 @@ async function results(w: any, days = 7) {
       const steps = c.steps.map((s: Step) => {
         let missed = 0, problem = 0, chances = 0; const notes: any[] = [], where: Record<string, number> = {};
         for (const o of outlets) for (const d of o.days) {
-          if ((d.day === today || d.day === c.live_since) && d.state !== "late" && d.state !== "done" && d.state !== "problem") continue;
-          chances++;
           const t = mine.find((x) => x.outlet === o.outlet && x.day === d.day)?.ticks?.[s.id];
+          // A reported problem counts at once. A missing tick counts only when the checklist is late.
+          const open = (d.day === today || d.day === c.live_since) && !["late", "done", "problem"].includes(d.state);
+          if (open && t?.status !== "problem") continue;
+          chances++;
           if (!t) { missed++; where[o.outlet] = (where[o.outlet] ?? 0) + 1; }
           else if (t.status === "problem") { problem++; where[o.outlet] = (where[o.outlet] ?? 0) + 1; notes.push({ day: d.day, outlet: o.outlet, who: t.who, note: t.note }); }
         }
