@@ -1,4 +1,4 @@
--- PakkaList: every table is locked. Only the server function can read or write.
+-- KaamCheck: every table is locked. Only the server function can read or write.
 create table workspaces (
   id uuid primary key default gen_random_uuid(),
   key text unique not null,

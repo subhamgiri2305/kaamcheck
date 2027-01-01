@@ -1,4 +1,4 @@
-// PakkaList app. No AI here: it only shows, edits and counts.
+// KaamCheck app. No AI here: it only shows, edits and counts.
 const SERVER = "https://ebtlkpawbtqqlcnsgjiq.supabase.co/functions/v1/api";
 const $ = (s, r = document) => r.querySelector(s), app = $("#app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -17,21 +17,21 @@ const base = location.origin + location.pathname;
 const copy = async (v) => { try { await navigator.clipboard.writeText(v); toast("Copied"); } catch { toast("Select the link and copy it", 1); } };
 const linkBox = (v, label) => `<div class="link"><input readonly aria-label="${label}" value="${esc(v)}"><button class="btn" data-copy="${esc(v)}">Copy</button></div>`;
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy); });
-const top_ = (name, extra = "") => `<header class="top"><div class="in"><a class="logo" href="#/">Pakka<b>List</b></a><span class="who">${esc(name)}</span>${extra}</div></header>`;
+const top_ = (name, extra = "") => `<header class="top"><div class="in"><a class="logo" href="#/">Kaam<b>Check</b></a><span class="who">${esc(name)}</span>${extra}</div></header>`;
 const fail = (e) => { app.innerHTML = `${top_("")}<div class="wrap"><div class="card"><h2>This page could not open</h2><p class="soft">${esc(e.message)}</p><p style="margin-top:14px"><a class="btn" href="#/">Go to the start</a></p></div></div>`; };
 
 function home() {
-  const mine = store.get("pakka_key");
-  app.innerHTML = `<header class="hero"><div class="in"><div><p class="logo" style="margin:0 0 22px">Pakka<b>List</b></p>
-  <h1>The work gets done, even when you aren't there</h1><p>Tell Claude how a job is done. PakkaList gives your staff the checklist every day, and shows you what got missed at each outlet.</p>
+  const mine = store.get("kaam_key");
+  app.innerHTML = `<header class="hero"><div class="in"><div><p class="logo" style="margin:0 0 22px">Kaam<b>Check</b></p>
+  <h1>The work gets done, even when you aren't there</h1><p>Tell Claude how a job is done. KaamCheck gives your staff the checklist every day, and shows you what got missed at each outlet.</p>
   <div class="row"><a class="btn sun" href="#/w/demo">Open the demo café</a><button class="btn" id="new">Start with my business</button>${mine ? `<a class="btn" href="#/w/${esc(mine)}">My business</a>` : ""}</div></div>
   <div class="slip"><h3>Opening the café</h3><span class="soft small">Koramangala, due 9:00 am</span><ul><li><i>✓</i>Switch on the coffee machine</li><li class="miss"><i>!</i>Check the fridge is at 5°C or below</li><li><i>✓</i>Wipe all tables</li><li><i>✓</i>Count the cash float</li></ul></div></div></header>
   <div class="wrap"><section id="start" hidden><div class="card"><h2>Start with your business</h2><p class="soft">You get a private link. Keep it safe: anyone with it can manage your checklists.</p>
   <form id="f" style="display:grid;gap:12px;margin-top:14px;max-width:480px"><label><span>Business name</span><input name="name" required maxlength="60" autocomplete="organization"></label><label><span>Outlets, separated by commas</span><input name="outlets" placeholder="Indiranagar, Koramangala"></label><button class="btn go">Create my business</button></form></div></section>
   <section><h2>How it works</h2><div class="three"><div class="card"><h3>Claude writes it</h3><p class="soft">Speak, type or send a photo of your rules. Claude turns them into simple steps.</p></div><div class="card"><h3>You approve it</h3><p class="soft">Change any step, then publish. Staff never see a draft.</p></div><div class="card"><h3>Staff finish it</h3><p class="soft">They tick it off on their phones. You see what is late or going wrong.</p></div></div></section>
-  <section><h2>Why not just Claude?</h2><p class="soft" style="max-width:62ch;margin-top:8px">Claude can write a checklist, but it can't be in your kitchen at 9:00 am. PakkaList is there every day, keeps the record, and tells Claude what really happened, so the next version is better.</p></section></div>`;
+  <section><h2>Why not just Claude?</h2><p class="soft" style="max-width:62ch;margin-top:8px">Claude can write a checklist, but it can't be in your kitchen at 9:00 am. KaamCheck is there every day, keeps the record, and tells Claude what really happened, so the next version is better.</p></section></div>`;
   $("#new").onclick = () => { $("#start").hidden = false; $("#start").scrollIntoView({ behavior: "smooth" }); $("#f input").focus(); };
-  $("#f").onsubmit = (e) => { e.preventDefault(); const d = new FormData(e.target); busy($("#f button"), async () => { const w = await api("create_workspace", { name: d.get("name"), outlets: String(d.get("outlets")).split(",") }); store.set("pakka_key", w.key); location.hash = `#/w/${w.key}`; }); };
+  $("#f").onsubmit = (e) => { e.preventDefault(); const d = new FormData(e.target); busy($("#f button"), async () => { const w = await api("create_workspace", { name: d.get("name"), outlets: String(d.get("outlets")).split(",") }); store.set("kaam_key", w.key); location.hash = `#/w/${w.key}`; }); };
 }
 
 async function owner(key, quiet) {
@@ -47,7 +47,7 @@ async function owner(key, quiet) {
   ${drafts.length || sug.length ? `<section><h2>Waiting for you</h2>${[...drafts.map((c) => [c, c.made_by === "claude" ? "New from Claude. Check it, then publish." : "Draft, not published yet", "Review"]), ...sug.map((c) => [c, `Claude suggests a change: ${c.suggestion.reason}`, "Compare"])].map(([c, t, b]) => `<div class="card row"><div class="grow"><h3>${esc(c.title)}</h3><p class="soft">${esc(t)}</p></div><a class="btn go" href="#/w/${esc(key)}/${c.id}">${b}</a></div>`).join("")}</section>` : ""}
   <section><h2>Today</h2>${o.report.length ? `<div class="card scroll"><table><thead><tr><th>Checklist</th>${w.outlets.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${o.report.map((c) => `<tr><td><a href="#/w/${esc(key)}/${c.id}"><b>${esc(c.title)}</b></a><br><span class="soft small">${c.due_time ? "By " + time(c.due_time) : "Any time"}</span></td>${c.outlets.map((x) => { const t = x.days.at(-1); return `<td><span class="tag ${t.state}">${STATE[t.state]}</span> <span class="soft small">${t.done + t.problems} of ${t.total}</span><div class="week" role="img" aria-label="Last ${x.days.length} days: ${x.days.filter((d) => d.state === "done").length} done">${x.days.map((d) => `<i class="${d.state}" title="${d.day}: ${STATE[d.state]}"></i>`).join("")}</div></td>`; }).join("")}</tr>`).join("")}</tbody></table></div><p class="soft small" style="margin-top:8px">Small squares show the last 7 days: green is done, yellow had a problem, red was not finished.</p>` : `<div class="card"><p>No live checklists yet. Ask Claude to make one, or press New checklist.</p></div>`}</section>
   ${trouble.length ? `<section><h2>What keeps going wrong</h2><div class="card">${trouble.map((s, i) => `<div style="${i ? "border-top:1px solid var(--line);margin-top:12px;padding-top:12px" : ""}"><b>${esc(s.text)}</b> ${s.critical ? '<span class="tag late">Critical</span>' : ""}<p class="soft">${esc(s.list)}. ${[s.missed && `Missed ${s.missed} ${s.missed > 1 ? "times" : "time"}`, s.problem && `${s.problem} ${s.problem > 1 ? "problems" : "problem"} reported`].filter(Boolean).join(", ")} this week (${Object.entries(s.where).map(([k, v]) => `${esc(k)} ${v}`).join(", ")}).</p>${s.notes.slice(-2).map((n) => `<p class="small">“${esc(n.note)}” from ${esc(n.who)}, ${esc(n.outlet)}</p>`).join("")}</div>`).join("")}</div><p class="soft small" style="margin-top:8px">Ask Claude: “What keeps going wrong this week, and how should we fix the checklist?”</p></section>` : ""}
-  <section id="connect"><h2>Connect Claude</h2><div class="card"><p>In Claude, open <b>Settings</b>, then <b>Connectors</b>, then <b>Add custom connector</b>. Name it PakkaList and paste this link:</p><div style="margin:12px 0">${linkBox(mcp, "Claude connection link")}</div><p class="soft">Then type: “Make a checklist for closing the juice counter. Clean the juicer, throw out cut fruit, wipe the counter, count the bottles left, and lock the fridge. Due by 11 pm.”</p>${w.demo ? "" : `<p class="soft small" style="margin-top:10px">This link is private. Anyone who has it can add checklists to your business.</p>`}</div></section></div>`;
+  <section id="connect"><h2>Connect Claude</h2><div class="card"><p>In Claude, open <b>Settings</b>, then <b>Connectors</b>, then <b>Add custom connector</b>. Name it KaamCheck and paste this link:</p><div style="margin:12px 0">${linkBox(mcp, "Claude connection link")}</div><p class="soft">Then type: “Make a checklist for closing the juice counter. Clean the juicer, throw out cut fruit, wipe the counter, count the bottles left, and lock the fridge. Due by 11 pm.”</p>${w.demo ? "" : `<p class="soft small" style="margin-top:10px">This link is private. Anyone who has it can add checklists to your business.</p>`}</div></section></div>`;
   if (w.demo) $("#reset").onclick = (e) => busy(e.target, async () => { await api("reset_demo"); toast("The demo is fresh again"); await owner(key); });
 }
 
@@ -79,10 +79,10 @@ async function editor(key, id) {
 }
 
 async function staff(code) {
-  let who = store.get("pakka_name"), outlet = store.get("pakka_outlet"), c = await api("staff", { code });
+  let who = store.get("kaam_name"), outlet = store.get("kaam_outlet"), c = await api("staff", { code });
   if (!c.outlets.includes(outlet)) outlet = c.outlets.length === 1 ? c.outlets[0] : "";
   const ask = () => { app.innerHTML = `${top_(c.business)}<main class="phone"><h1>${esc(c.title)}</h1><p class="soft">${[c.role, c.due_time && "finish by " + time(c.due_time)].filter(Boolean).map(esc).join(", ")}</p><form class="card" id="f" style="display:grid;gap:14px"><label><span>Your name</span><input id="n" required maxlength="40" autocomplete="given-name" value="${esc(who)}"></label><label><span>Your outlet</span><select id="o" required><option value="">Choose one</option>${c.outlets.map((x) => `<option ${x === outlet ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label><button class="btn go">Start</button></form></main>`;
-    $("#f").onsubmit = (e) => { e.preventDefault(); who = $("#n").value.trim(); outlet = $("#o").value; if (!who) return; store.set("pakka_name", who); store.set("pakka_outlet", outlet); busy($("#f button"), load); }; };
+    $("#f").onsubmit = (e) => { e.preventDefault(); who = $("#n").value.trim(); outlet = $("#o").value; if (!who) return; store.set("kaam_name", who); store.set("kaam_outlet", outlet); busy($("#f button"), load); }; };
   let ticks = {}, open = null;
   const load = async () => { c = await api("staff", { code, outlet }); ticks = c.run?.ticks || {}; draw(); };
   const send = async (step, status, note = "") => { const before = ticks[step]; if (status === "clear") delete ticks[step]; else ticks[step] = { status, who, note, at: "" }; open = null; draw();

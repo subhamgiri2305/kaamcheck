@@ -1,21 +1,21 @@
-# PakkaList
+# KaamCheck
 
-Daily checklists that staff actually finish. The owner tells Claude how a job is done, Claude writes the checklist, and PakkaList runs it every day and shows what got missed.
+Daily checklists that staff actually finish. The owner tells Claude how a job is done, Claude writes the checklist, and KaamCheck runs it every day and shows what got missed.
 
-**Live app:** https://subhamgiri2305.github.io/pakkalist/
-**Demo café (sample data, no login):** https://subhamgiri2305.github.io/pakkalist/#/w/demo
+**Live app:** https://subhamgiri2305.github.io/kaamcheck/
+**Demo café (sample data, no login):** https://subhamgiri2305.github.io/kaamcheck/#/w/demo
 
 ## Connect it to Claude
 
 1. In Claude, open **Settings → Connectors → Add custom connector**.
-2. Name: `PakkaList`. Link: `https://ebtlkpawbtqqlcnsgjiq.supabase.co/functions/v1/api/mcp/demo`
+2. Name: `KaamCheck`. Link: `https://ebtlkpawbtqqlcnsgjiq.supabase.co/functions/v1/api/mcp/demo`
 3. Turn it on in a new chat and type:
    > Make a checklist for closing the juice counter. Clean the juicer, throw out cut fruit, wipe the counter, count the bottles left, and lock the fridge. Due by 11 pm.
 4. Open the link Claude gives you, change a step, and press **Publish to staff**.
 
 ## Who does what
 
-| Claude (the customer's own plan) | PakkaList |
+| Claude (the customer's own plan) | KaamCheck |
 |---|---|
 | Turns notes, speech or a photo into clear steps | Saves drafts for the owner to edit and publish |
 | Reads the real results and suggests better steps | Gives staff a phone link for every day and outlet |
